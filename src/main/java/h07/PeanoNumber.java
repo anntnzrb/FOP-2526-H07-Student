@@ -76,7 +76,7 @@ public class PeanoNumber {
      */
     @StudentImplementationRequired("H7.1.1")
     public int asIntRecursive() {
-        return Student.crash(); //TODO: H7.1.1 - remove if implemented
+        return type == PeanoValue.Zero ? 0 : 1 + predecessor.asIntRecursive();
     }
 
     /**
@@ -85,7 +85,13 @@ public class PeanoNumber {
      */
     @StudentImplementationRequired("H7.1.2")
     public int asIntIterative() {
-        return Student.crash(); //TODO: H7.1.2 - remove if implemented
+        int count = 0;
+        PeanoNumber current = this;
+        while (current.type != PeanoValue.Zero) {
+            count++;
+            current = current.predecessor;
+        }
+        return count;
     }
 
     /**
@@ -127,7 +133,7 @@ public class PeanoNumber {
      */
     @StudentImplementationRequired("H7.1.3")
     public PeanoNumber addRecursive(PeanoNumber peanoNumber) {
-        return Student.crash(); //TODO: H7.1.3 - remove if implemented
+        return peanoNumber.type == PeanoValue.Zero ? this : new PeanoNumber(addRecursive(peanoNumber.predecessor));
     }
 
     /**
@@ -137,7 +143,12 @@ public class PeanoNumber {
      */
     @StudentImplementationRequired("H7.1.4")
     public PeanoNumber addIterative(PeanoNumber peanoNumber) {
-        return Student.crash(); //TODO: H7.1.4 - remove if implemented
+        PeanoNumber result = this;
+        while (peanoNumber.type != PeanoValue.Zero) {
+            result = new PeanoNumber(result);
+            peanoNumber = peanoNumber.predecessor;
+        }
+        return result;
     }
 
     /**
@@ -147,7 +158,7 @@ public class PeanoNumber {
      */
     @StudentImplementationRequired("H7.1.5")
     public PeanoNumber multiplyRecursive(PeanoNumber peanoNumber) {
-        return Student.crash(); //TODO: H7.1.5 - remove if implemented
+        return peanoNumber.type == PeanoValue.Zero ? new PeanoNumber() : addRecursive(multiplyRecursive(peanoNumber.predecessor));
     }
 
     /**
@@ -157,7 +168,12 @@ public class PeanoNumber {
      */
     @StudentImplementationRequired("H7.1.6")
     public PeanoNumber multiplyIterative(PeanoNumber peanoNumber) {
-        return Student.crash(); //TODO: H7.1.6 - remove if implemented
+        PeanoNumber result = new PeanoNumber();
+        while (peanoNumber.type != PeanoValue.Zero) {
+            result = addIterative(result);
+            peanoNumber = peanoNumber.predecessor;
+        }
+        return result;
     }
 
 }

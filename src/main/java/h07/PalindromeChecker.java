@@ -13,7 +13,11 @@ public class PalindromeChecker {
      */
     @StudentImplementationRequired("H7.2.1")
     public static boolean isPalindromeRecursive(int[] arr) {
-        return Student.crash(); //TODO: H7.2.1 - remove if implemented
+        return isPalindromeHelper(arr, 0, arr.length - 1);
+    }
+
+    private static boolean isPalindromeHelper(int[] arr, int start, int end) {
+        return start > end ? true : arr[start] == arr[end] ? isPalindromeHelper(arr, start + 1, end - 1) : false;
     }
 
     /**
@@ -23,7 +27,13 @@ public class PalindromeChecker {
      */
     @StudentImplementationRequired("H7.2.2")
     public static boolean isPalindromeIterative(int[] arr) {
-        return Student.crash(); //TODO: H7.2.2 - remove if implemented
+        int start = 0, end = arr.length - 1;
+        while (start <= end) {
+            if (arr[start] != arr[end]) return false;
+            start++;
+            end--;
+        }
+        return true;
     }
 
     @DoNotTouch
